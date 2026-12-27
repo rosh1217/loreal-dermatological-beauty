@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ivory: #FAF6F1;
+  --color-blush: #EAD5D0;
+  --color-dusty-rose: #B77F8A;
+  --color-champagne: #C5A58D;
+  --color-plum: #593B68;
+  --color-aubergine: #302438;
+  --color-white: #FFFFFF;
+  --color-body-grey: #625B65;
+  --color-border: #E8DDD6;
+  --color-success: #477A65;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-aubergine);
+    @apply font-sans;
+  }
+  ::selection {
+    background-color: var(--color-blush);
+    color: var(--color-aubergine);
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .playful-page {
+    background:
+      radial-gradient(circle at 86% 6%, rgba(234, 213, 208, 0.55), transparent 28rem),
+      radial-gradient(circle at 8% 20%, rgba(197, 165, 141, 0.16), transparent 24rem),
+      var(--color-ivory);
+    color: var(--color-aubergine);
+  }
+  .ambient-glow {
+    background:
+      radial-gradient(ellipse 60% 42% at 14% 6%, rgba(234, 213, 208, 0.45), transparent),
+      radial-gradient(ellipse 50% 38% at 90% 18%, rgba(197, 165, 141, 0.18), transparent),
+      var(--color-ivory);
+  }
+  .glass-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    @apply rounded-card shadow-card transition-all duration-200;
+  }
+  .luxury-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    @apply rounded-card shadow-card transition-all duration-200 ease-out hover:-translate-y-1 hover:border-champagne/70 hover:shadow-cardHover;
+  }
+  .hover-lift {
+    @apply transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-cardHover;
+  }
+  .img-zoom {
+    @apply transition-transform duration-300 ease-out group-hover:scale-105;
+  }
+  .mono-data {
+    font-family: 'Space Mono', monospace;
+    letter-spacing: -0.02em;
+  }
+  .clinical-border {
+    border: 1px solid var(--color-champagne);
+  }
+  .texture-grid {
+    background-image:
+      linear-gradient(rgba(197, 165, 141, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(197, 165, 141, 0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Smooth lightweight transitions */
+button,
+a {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
